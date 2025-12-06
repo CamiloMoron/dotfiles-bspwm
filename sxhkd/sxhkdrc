@@ -1,0 +1,50 @@
+# make sxhkd reload its configuration files
+super + Escape
+	pkill -USR1 -x sxhkd
+
+# quit or restart bspwm
+ctrl + shift + {q,r}
+	bspc {quit,wm -r}
+
+# create a new terminal window or swap the current one to the biggest one in the screen 
+super + {_,shift + }Return
+	{kitty, bspc node -s biggest.local}
+	
+super + d
+	rofi -show drun -show-icons -font "FiraMono Nerd Font Mono 12"
+
+super + {h,j,k,l}
+	bspc node -f {west,south,north,east}
+
+super + shift + {h,j,k,l}
+	bspc node -s {west,south,north,east}
+
+# Mover el foco entre escritorios (Workspaces)
+ctrl + alt + Left
+	bspc desktop -f prev.local
+
+ctrl + alt + Right
+	bspc desktop -f next.local
+
+# Reordenar escritorios (Cambiar de lugar el 1 con el 2, etc)
+alt + super + ctrl + Left
+	bspc desktop -s prev.local --follow
+
+alt + super + ctrl + Right
+	bspc desktop -s next.local --follow
+
+# close or kill a window
+super + {_,shift + }w
+	bspc node -{k,c}
+
+# change the window state
+super + {t,ctrl + t,l,f}
+	bspc node -t {tiled,pseudo_tiled,floating,fullscreen}
+
+# expand a window by moving one of its side outward
+super + alt + {h,j,k,l}
+	bspc node -z {left -20 0,bottom 0 20,top 0 -20,right 20 0}
+
+# focus or send a window to the given desktop
+super + {_,shift + }{1-9,0}
+	bspc {desktop -f,node -d} '^{1-9,10}'
